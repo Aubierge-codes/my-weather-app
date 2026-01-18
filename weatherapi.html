@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Weather App</title>
+    <style>
+        body{
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-image 0.5s ease;
+            font-family: Arial;
+            text-align: center;
+            background-color: rgba(113, 170, 204, 0.764);
+            padding: 50px;
+        }
+        .card{
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+
+        }
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Weather research🌍</h2>
+        <input type="text" id="cityInput" placeholder="Enter city(e.g. Kigali)">
+        <button id="searchBtn">Get Weather</button>
+
+        <div id="weatherDisplay">
+            <h1 id="cityName">----</h1>
+            <p id="temp">Temp---</p>
+            <P id="desc">Condtion: ----</P>
+        </div>
+    </div>
+
+    <script>
+        const myApiKey="41b5a685e2f844b372a5a9e998f7119b";
+        const btn= document.getElementById("searchBtn");
+        const cityInput= document.getElementById("cityInput");
+
+        btn.addEventListener("click", () =>{
+
+            const city= cityInput.value;
+
+            const url=`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${"41b5a685e2f844b372a5a9e998f7119b"}&units=metric`;
+
+            fetch(url)
+            .then(response =>{
+                if(!response.ok){
+                    throw new Error("City not found or key not active yet");
+                }
+                return response.json();
+            })
+
+            .then(data =>{
+
+                document.getElementById("cityName").textContent= data.name;
+                document.getElementById("temp").textContent = `Temp: ${data.main.temp}°C`;
+                document.getElementById("desc").textContent=`Sky:${data.weather[0].description}`;
+              const weatherState= data.weather[0].main;
+
+              const randomSuffix = Math.random();
+             
+        
+              document.body.style.backgroundImage = `url('https://loremflickr.com/1600/900/${weatherState},weather,landscape?random=${randomSuffix}')`;
+
+
+             console.log("The background should now change to match : " + weatherState);
+
+            
+            })
+
+        
+            .catch(err =>{
+                alert(err.message);
+            });
+        });
+
+
+    </script>
+    
+</body>
+</html>
